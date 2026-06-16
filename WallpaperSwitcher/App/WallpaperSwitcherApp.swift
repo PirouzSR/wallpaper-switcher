@@ -12,6 +12,9 @@ struct WallpaperSwitcherApp: App {
                 .onAppear {
                     NSApp.setActivationPolicy(.regular)
                     NSApp.activate(ignoringOtherApps: true)
+                    if let mainMenu = NSApp.mainMenu {
+                        mainMenu.items.dropFirst().forEach { mainMenu.removeItem($0) }
+                    }
                 }
                 .onDisappear {
                     NSApp.setActivationPolicy(.accessory)
@@ -23,7 +26,17 @@ struct WallpaperSwitcherApp: App {
         .commands {
             CommandGroup(replacing: .newItem) { }
             CommandGroup(replacing: .saveItem) { }
+            CommandGroup(replacing: .importExport) { }
             CommandGroup(replacing: .printItem) { }
+            CommandGroup(replacing: .undoRedo) { }
+            CommandGroup(replacing: .pasteboard) { }
+            CommandGroup(replacing: .textEditing) { }
+            CommandGroup(replacing: .textFormatting) { }
+            CommandGroup(replacing: .toolbar) { }
+            CommandGroup(replacing: .sidebar) { }
+            CommandGroup(replacing: .windowSize) { }
+            CommandGroup(replacing: .windowArrangement) { }
+            CommandGroup(replacing: .windowList) { }
             CommandGroup(replacing: .help) { }
         }
     }
