@@ -1,5 +1,6 @@
 import AppKit
 import Foundation
+import ImageIO
 
 actor WallpaperService {
     private let cacheDir: URL
@@ -28,7 +29,8 @@ actor WallpaperService {
     }
 
     func save(data: Data) throws -> URL {
-        guard NSImage(data: data) != nil else {
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil),
+              CGImageSourceGetType(source) != nil else {
             throw URLError(.cannotDecodeContentData)
         }
         let target = todayURL

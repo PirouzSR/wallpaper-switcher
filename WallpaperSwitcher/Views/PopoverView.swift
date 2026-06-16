@@ -1,56 +1,169 @@
-import SwiftUI
+import AppKit
 
-struct PopoverView: View {
-    @Environment(WallpaperViewModel.self) private var vm
+@MainActor
+final class PopoverViewController: NSViewController, WallpaperViewModelDelegate {
+    private let viewModel: WallpaperViewModel
+    private let previewView = WallpaperPreviewView()
+    private let launchAtLoginSwitch = NSSwitch()
+    private let refreshButton = NSButton()
 
-    var body: some View {
-        VStack(spacing: 0) {
-            WallpaperPreviewCard(
-                image: vm.previewImage,
-                title: vm.title,
-                copyright: vm.copyright,
-                isLoading: vm.isLoading,
-                errorMessage: vm.errorMessage
-            )
+    init(viewModel: WallpaperViewModel) {
+        self.viewModel = viewModel
+        super.init(nibName: nil, bundle: nil)
+        viewModel.delegate = self
+    }
 
-            Divider()
+    required init?(coder: NSCoder) { fatalError("no IB") }
 
-            VStack(spacing: 2) {
-                Toggle(
-                    "Launch at Login",
-                    isOn: Binding(
-                        get: { vm.isLaunchAtLoginEnabled },
-                        set: { _ in vm.toggleLaunchAtLogin() }
-                    )
-                )
-                .toggleStyle(.switch)
-                .padding(.horizontal, 12)
-                .padding(.top, 10)
+    override func loadView() {
+        let root = NSView()
+        root.translatesAutoresizingMaskIntoConstraints = false
 
-                Button {
-                    Task { await vm.refresh() }
-                } label: {
-                    Label(vm.isLoading ? "Refreshing…" : "Refresh Now", systemImage: "arrow.clockwise")
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                .buttonStyle(.borderless)
-                .disabled(vm.isLoading)
-                .padding(.horizontal, 12)
-                .padding(.bottom, 10)
-            }
+        let rows: [NSView] = [
+            previewView,
+            makeSeparator(),
+            makeControlsView(),
+            makeSeparator(),
+            makeQuitButton(),
+        ]
 
-            Divider()
+        let stack = NSStackView(views: rows)
+        stack.orientation = .vertical
+        stack.spacing = 0
+        stack.alignment = .leading
+        stack.translatesAutoresizingMaskIntoConstraints = false
 
-            Button("Quit Wallpaper Switcher") {
-                NSApp.terminate(nil)
-            }
-            .buttonStyle(.borderless)
-            .foregroundStyle(.secondary)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
+        root.addSubview(stack)
+        NSLayoutConstraint.activate([
+            stack.topAnchor.constraint(equalTo: root.topAnchor),
+            stack.leadingAnchor.constraint(equalTo: root.leadingAnchor),
+            stack.trailingAnchor.constraint(equalTo: root.trailingAnchor),
+            stack.bottomAnchor.constraint(equalTo: root.bottomAnchor),
+            root.widthAnchor.constraint(equalToConstant: 320),
+        ])
+
+        // Vertical NSStackView centers subviews by default; stretch every row
+        // to the full stack width so the image fills 320pt.
+        for row in rows {
+            row.widthAnchor.constraint(equalTo: stack.widthAnchor).isActive = true
         }
-        .frame(width: 320)
-        .onAppear { vm.checkLaunchAtLoginStatus() }
+
+        self.view = root
+    }
+
+    override func viewWillAppear() {
+        super.viewWillAppear()
+        viewModel.checkLaunchAtLoginStatus()
+        updateAllViews()
+    }
+
+    func viewModelDidUpdate(_ viewModel: WallpaperViewModel) {
+        updateAllViews()
+    }
+
+    private func updateAllViews() {
+        previewView.configure(
+            image: viewModel.previewImage,
+            title: viewModel.title,
+            copyright: viewModel.copyright,
+            isLoading: viewModel.isLoading,
+            errorMessage: viewModel.errorMessage
+        )
+        launchAtLoginSwitch.state = viewModel.isLaunchAtLoginEnabled ? .on : .off
+        refreshButton.isEnabled = !viewModel.isLoading
+        refreshButton.title = viewModel.isLoading ? "Refreshing\u{2026}" : "Refresh Now"
+        view.layoutSubtreeIfNeeded()
+        preferredContentSize = NSSize(width: 320, height: ceil(view.fittingSize.height))
+    }
+
+    private func makeSeparator() -> NSBox {
+        let box = NSBox()
+        box.boxType = .separator
+        box.translatesAutoresizingMaskIntoConstraints = false
+        return box
+    }
+
+    private func makeControlsView() -> NSView {
+        let container = NSView()
+        container.translatesAutoresizingMaskIntoConstraints = false
+
+        // Launch at Login row
+        let launchLabel = NSTextField(labelWithString: "Launch at Login")
+        launchLabel.font = NSFont.systemFont(ofSize: NSFont.systemFontSize)
+        launchLabel.translatesAutoresizingMaskIntoConstraints = false
+
+        launchAtLoginSwitch.translatesAutoresizingMaskIntoConstraints = false
+        launchAtLoginSwitch.target = self
+        launchAtLoginSwitch.action = #selector(toggleLaunchAtLogin)
+
+        let toggleRow = NSStackView(views: [launchLabel, launchAtLoginSwitch])
+        toggleRow.orientation = .horizontal
+        toggleRow.distribution = .equalSpacing
+        toggleRow.translatesAutoresizingMaskIntoConstraints = false
+
+        // Refresh button
+        refreshButton.translatesAutoresizingMaskIntoConstraints = false
+        refreshButton.bezelStyle = .rounded
+        refreshButton.isBordered = false
+        refreshButton.imagePosition = .imageLeading
+        refreshButton.image = NSImage(systemSymbolName: "arrow.clockwise", accessibilityDescription: nil)
+        refreshButton.title = "Refresh Now"
+        refreshButton.alignment = .left
+        refreshButton.target = self
+        refreshButton.action = #selector(refresh)
+
+        let controlStack = NSStackView(views: [toggleRow, refreshButton])
+        controlStack.orientation = .vertical
+        controlStack.alignment = .leading
+        controlStack.spacing = 2
+        controlStack.translatesAutoresizingMaskIntoConstraints = false
+
+        container.addSubview(controlStack)
+        NSLayoutConstraint.activate([
+            controlStack.topAnchor.constraint(equalTo: container.topAnchor, constant: 10),
+            controlStack.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 12),
+            controlStack.trailingAnchor.constraint(equalTo: container.trailingAnchor, constant: -12),
+            controlStack.bottomAnchor.constraint(equalTo: container.bottomAnchor, constant: -10),
+            toggleRow.widthAnchor.constraint(equalTo: controlStack.widthAnchor),
+        ])
+
+        return container
+    }
+
+    private func makeQuitButton() -> NSView {
+        let container = NSView()
+        container.translatesAutoresizingMaskIntoConstraints = false
+
+        let button = NSButton()
+        button.translatesAutoresizingMaskIntoConstraints = false
+        button.bezelStyle = .rounded
+        button.isBordered = false
+        button.title = "Quit Wallpaper Switcher"
+        button.contentTintColor = .secondaryLabelColor
+        button.alignment = .left
+        button.target = self
+        button.action = #selector(quit)
+
+        container.addSubview(button)
+        NSLayoutConstraint.activate([
+            button.topAnchor.constraint(equalTo: container.topAnchor, constant: 8),
+            button.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 12),
+            button.trailingAnchor.constraint(equalTo: container.trailingAnchor, constant: -12),
+            button.bottomAnchor.constraint(equalTo: container.bottomAnchor, constant: -8),
+        ])
+
+        return container
+    }
+
+    @objc private func toggleLaunchAtLogin() {
+        viewModel.toggleLaunchAtLogin()
+    }
+
+    @objc private func refresh() {
+        Task { await viewModel.refresh() }
+    }
+
+    @objc private func quit() {
+        NSApp.terminate(nil)
     }
 }
