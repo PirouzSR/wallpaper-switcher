@@ -20,7 +20,7 @@ actor BingService {
     }
 
     func downloadImageData(for image: BingImage) async throws -> Data {
-        let (data, _) = try await session.data(from: image.uhdURL)
+        let (data, _) = try await session.data(from: image.uhdURL())
         return data
     }
 }

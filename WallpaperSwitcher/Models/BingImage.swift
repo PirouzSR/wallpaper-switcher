@@ -9,7 +9,10 @@ struct BingImage: Decodable, Sendable {
     let title: String?
     let copyright: String?
 
-    var uhdURL: URL {
-        URL(string: "https://www.bing.com\(urlbase)_UHD.jpg")!
+    func uhdURL() throws -> URL {
+        guard let url = URL(string: "https://www.bing.com\(urlbase)_UHD.jpg") else {
+            throw URLError(.badURL)
+        }
+        return url
     }
 }

@@ -12,5 +12,11 @@ struct WallpaperSwitcherApp: App {
             Image(systemName: "photo.fill")
         }
         .menuBarExtraStyle(.window)
+        .commands {
+            CommandGroup(replacing: .newItem) { }
+            CommandGroup(replacing: .saveItem) { }
+            CommandGroup(replacing: .printItem) { }
+            CommandGroup(replacing: .help) { }
+        }
     }
 }
