@@ -1,0 +1,381 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00B7AA73E1FB9C8FBCEE1776 /* WallpaperService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B4665718C3F135EE6B9DF10 /* WallpaperService.swift */; };
+		1F804C4D863ED7A287FCB5ED /* BingImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41DEC1F23B1C20F7C15AC39E /* BingImage.swift */; };
+		28D997EC4EFEC1F176C774BF /* WallpaperViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7030939DB75FF164E88DB03F /* WallpaperViewModel.swift */; };
+		5F182024869A1C4E270C373B /* WallpaperSwitcherApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 461B3808378B1793FD53DF4F /* WallpaperSwitcherApp.swift */; };
+		8949EB1433C753B206EE8C66 /* BingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D54F4A8A26DD6BD803684D1 /* BingService.swift */; };
+		8B0F9BBB2A619DEC74219E65 /* PopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 127C8CEBF2602DEBF16AC255 /* PopoverView.swift */; };
+		929C605AA1DF927114D14CD7 /* WallpaperPreviewCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E778E5A7B44EFA700319C201 /* WallpaperPreviewCard.swift */; };
+		C9D5E635C3524ECCCF23AFDB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D5377E015E0F133F7B74D705 /* Assets.xcassets */; };
+		FC59C2F9F64F0F607170F437 /* RefreshScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80BCC60B5F0900BBEA51502D /* RefreshScheduler.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0D54F4A8A26DD6BD803684D1 /* BingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BingService.swift; sourceTree = "<group>"; };
+		127C8CEBF2602DEBF16AC255 /* PopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopoverView.swift; sourceTree = "<group>"; };
+		1B4665718C3F135EE6B9DF10 /* WallpaperService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperService.swift; sourceTree = "<group>"; };
+		41DEC1F23B1C20F7C15AC39E /* BingImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BingImage.swift; sourceTree = "<group>"; };
+		461B3808378B1793FD53DF4F /* WallpaperSwitcherApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperSwitcherApp.swift; sourceTree = "<group>"; };
+		4F6EB60AC492BD810B069C8E /* WallpaperSwitcher.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WallpaperSwitcher.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7030939DB75FF164E88DB03F /* WallpaperViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperViewModel.swift; sourceTree = "<group>"; };
+		80BCC60B5F0900BBEA51502D /* RefreshScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefreshScheduler.swift; sourceTree = "<group>"; };
+		D5377E015E0F133F7B74D705 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E778E5A7B44EFA700319C201 /* WallpaperPreviewCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperPreviewCard.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		064D6729294A7D461A5640C8 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				127C8CEBF2602DEBF16AC255 /* PopoverView.swift */,
+				E778E5A7B44EFA700319C201 /* WallpaperPreviewCard.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		379A5C8B58D63EBA50D1AF8C /* WallpaperSwitcher */ = {
+			isa = PBXGroup;
+			children = (
+				DD471FE3CCA18C661BCA433A /* App */,
+				6BF9F5BC15D40DC077FBE49D /* Models */,
+				BA0386A4D58CBE05D91C35B1 /* Resources */,
+				83D22EB12D20493EB36CA1F7 /* Services */,
+				ED69B252C167D540932F1E61 /* ViewModels */,
+				064D6729294A7D461A5640C8 /* Views */,
+			);
+			path = WallpaperSwitcher;
+			sourceTree = "<group>";
+		};
+		6BF9F5BC15D40DC077FBE49D /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				41DEC1F23B1C20F7C15AC39E /* BingImage.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		83D22EB12D20493EB36CA1F7 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				0D54F4A8A26DD6BD803684D1 /* BingService.swift */,
+				80BCC60B5F0900BBEA51502D /* RefreshScheduler.swift */,
+				1B4665718C3F135EE6B9DF10 /* WallpaperService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		B803FD9077FD147E5DEFF081 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4F6EB60AC492BD810B069C8E /* WallpaperSwitcher.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		BA0386A4D58CBE05D91C35B1 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				D5377E015E0F133F7B74D705 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		DD471FE3CCA18C661BCA433A /* App */ = {
+			isa = PBXGroup;
+			children = (
+				461B3808378B1793FD53DF4F /* WallpaperSwitcherApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		E08F11EB8AE7A245080F600C = {
+			isa = PBXGroup;
+			children = (
+				379A5C8B58D63EBA50D1AF8C /* WallpaperSwitcher */,
+				B803FD9077FD147E5DEFF081 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		ED69B252C167D540932F1E61 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				7030939DB75FF164E88DB03F /* WallpaperViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8F7924E56498B030FE755D2D /* WallpaperSwitcher */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D425B22B1A52743A3416B507 /* Build configuration list for PBXNativeTarget "WallpaperSwitcher" */;
+			buildPhases = (
+				C45CD6934DB51A49486A8383 /* Sources */,
+				17EE5538055997E676198093 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WallpaperSwitcher;
+			packageProductDependencies = (
+			);
+			productName = WallpaperSwitcher;
+			productReference = 4F6EB60AC492BD810B069C8E /* WallpaperSwitcher.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		73F6817D3F707262C047C5E7 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 1D5A6B3770657C5014674689 /* Build configuration list for PBXProject "WallpaperSwitcher" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = E08F11EB8AE7A245080F600C;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B803FD9077FD147E5DEFF081 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8F7924E56498B030FE755D2D /* WallpaperSwitcher */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		17EE5538055997E676198093 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C9D5E635C3524ECCCF23AFDB /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C45CD6934DB51A49486A8383 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1F804C4D863ED7A287FCB5ED /* BingImage.swift in Sources */,
+				8949EB1433C753B206EE8C66 /* BingService.swift in Sources */,
+				8B0F9BBB2A619DEC74219E65 /* PopoverView.swift in Sources */,
+				FC59C2F9F64F0F607170F437 /* RefreshScheduler.swift in Sources */,
+				929C605AA1DF927114D14CD7 /* WallpaperPreviewCard.swift in Sources */,
+				00B7AA73E1FB9C8FBCEE1776 /* WallpaperService.swift in Sources */,
+				5F182024869A1C4E270C373B /* WallpaperSwitcherApp.swift in Sources */,
+				28D997EC4EFEC1F176C774BF /* WallpaperViewModel.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		753AC1AB3EB5DEF9E02AE068 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		9E4425D6977E19F250496C26 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = WallpaperSwitcher.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = WallpaperSwitcher/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pirouzsaadatruppert.WallpaperSwitcher;
+				PRODUCT_NAME = WallpaperSwitcher;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		A25B5B5CFA494F1DC25147D9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		CA044266A7440C9C9D629474 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = WallpaperSwitcher.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = WallpaperSwitcher/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pirouzsaadatruppert.WallpaperSwitcher;
+				PRODUCT_NAME = WallpaperSwitcher;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1D5A6B3770657C5014674689 /* Build configuration list for PBXProject "WallpaperSwitcher" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				753AC1AB3EB5DEF9E02AE068 /* Debug */,
+				A25B5B5CFA494F1DC25147D9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D425B22B1A52743A3416B507 /* Build configuration list for PBXNativeTarget "WallpaperSwitcher" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CA044266A7440C9C9D629474 /* Debug */,
+				9E4425D6977E19F250496C26 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 73F6817D3F707262C047C5E7 /* Project object */;
+}
