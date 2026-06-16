@@ -2,21 +2,46 @@ import AppKit
 import Foundation
 
 actor WallpaperService {
-    private let cacheURL: URL
+    private let cacheDir: URL
 
     init() {
         let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
         let dir = caches.appendingPathComponent("WallpaperSwitcher", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        cacheURL = dir.appendingPathComponent("wallpaper.jpg")
+        cacheDir = dir
+    }
+
+    static func todayCacheURL() -> URL {
+        let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
+        let dir = caches.appendingPathComponent("WallpaperSwitcher", isDirectory: true)
+        return dir.appendingPathComponent(todayFilename())
+    }
+
+    private static func todayFilename() -> String {
+        let fmt = DateFormatter()
+        fmt.dateFormat = "yyyy-MM-dd"
+        return "wallpaper-\(fmt.string(from: Date())).jpg"
+    }
+
+    private var todayURL: URL {
+        cacheDir.appendingPathComponent(Self.todayFilename())
     }
 
     func save(data: Data) throws -> URL {
         guard NSImage(data: data) != nil else {
             throw URLError(.cannotDecodeContentData)
         }
-        try data.write(to: cacheURL, options: .atomic)
-        return cacheURL
+        let target = todayURL
+        try data.write(to: target, options: .atomic)
+        pruneOldFiles(keeping: target)
+        return target
+    }
+
+    private func pruneOldFiles(keeping current: URL) {
+        guard let files = try? FileManager.default.contentsOfDirectory(at: cacheDir, includingPropertiesForKeys: nil) else { return }
+        for file in files where file.lastPathComponent != current.lastPathComponent {
+            try? FileManager.default.removeItem(at: file)
+        }
     }
 
     func apply(imageURL: URL) async throws {
@@ -34,12 +59,10 @@ actor WallpaperService {
     }
 
     func isStale() -> Bool {
-        guard let date = try? cacheURL.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate
-        else { return true }
-        return !Calendar.current.isDateInToday(date)
+        !FileManager.default.fileExists(atPath: todayURL.path)
     }
 
     func cachedImageURL() -> URL? {
-        FileManager.default.fileExists(atPath: cacheURL.path) ? cacheURL : nil
+        FileManager.default.fileExists(atPath: todayURL.path) ? todayURL : nil
     }
 }

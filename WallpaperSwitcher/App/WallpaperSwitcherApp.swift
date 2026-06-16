@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 
 @main
@@ -8,6 +9,13 @@ struct WallpaperSwitcherApp: App {
         MenuBarExtra {
             PopoverView()
                 .environment(viewModel)
+                .onAppear {
+                    NSApp.setActivationPolicy(.regular)
+                    NSApp.activate(ignoringOtherApps: true)
+                }
+                .onDisappear {
+                    NSApp.setActivationPolicy(.accessory)
+                }
         } label: {
             Image(systemName: "photo.fill")
         }

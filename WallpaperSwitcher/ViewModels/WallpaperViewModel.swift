@@ -21,15 +21,14 @@ final class WallpaperViewModel {
         wallpaperService = ws
         scheduler = RefreshScheduler(wallpaperService: ws)
 
-        // Instant popover display on open — no async needed
-        let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
-        let cached = caches.appendingPathComponent("WallpaperSwitcher/wallpaper.jpg")
+        let cached = WallpaperService.todayCacheURL()
         if FileManager.default.fileExists(atPath: cached.path) {
             previewImage = NSImage(contentsOf: cached)
         }
 
         checkLaunchAtLoginStatus()
         scheduler.onRefreshNeeded = { [weak self] in await self?.refresh() }
+        scheduler.onSpaceChanged = { [weak self] in await self?.reapplyCached() }
         scheduler.start()
     }
 
@@ -66,5 +65,10 @@ final class WallpaperViewModel {
             SMAppService.openSystemSettingsLoginItems()
         }
         checkLaunchAtLoginStatus()
+    }
+
+    private func reapplyCached() async {
+        guard let url = await wallpaperService.cachedImageURL() else { return }
+        try? await wallpaperService.apply(imageURL: url)
     }
 }

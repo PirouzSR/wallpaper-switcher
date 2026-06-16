@@ -5,8 +5,10 @@ import Foundation
 final class RefreshScheduler {
     private var timer: Timer?
     private var wakeObserver: (any NSObjectProtocol)?
+    private var spaceObserver: (any NSObjectProtocol)?
     private let wallpaperService: WallpaperService
     var onRefreshNeeded: (@Sendable () async -> Void)?
+    var onSpaceChanged: (@Sendable () async -> Void)?
 
     init(wallpaperService: WallpaperService) {
         self.wallpaperService = wallpaperService
@@ -29,6 +31,15 @@ final class RefreshScheduler {
             guard let self else { return }
             Task { @MainActor in await self.triggerIfStale() }
         }
+
+        spaceObserver = NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.activeSpaceDidChangeNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            guard let self else { return }
+            Task { @MainActor in await self.onSpaceChanged?() }
+        }
     }
 
     func stop() {
@@ -37,6 +48,10 @@ final class RefreshScheduler {
         if let observer = wakeObserver {
             NSWorkspace.shared.notificationCenter.removeObserver(observer)
             wakeObserver = nil
+        }
+        if let observer = spaceObserver {
+            NSWorkspace.shared.notificationCenter.removeObserver(observer)
+            spaceObserver = nil
         }
     }
 
