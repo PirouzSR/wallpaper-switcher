@@ -1,8 +1,41 @@
 import AppKit
 import SwiftUI
 
+private class AppOnlyMenu: NSMenu {
+    override func addItem(_ newItem: NSMenuItem) {
+        guard items.isEmpty else { return }
+        super.addItem(newItem)
+    }
+    override func insertItem(_ newItem: NSMenuItem, at index: Int) {
+        guard items.isEmpty else { return }
+        super.insertItem(newItem, at: 0)
+    }
+}
+
+@MainActor
+class AppDelegate: NSObject, NSApplicationDelegate {
+    private var menuObservation: NSKeyValueObservation?
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        menuObservation = NSApp.observe(\.mainMenu, options: [.initial, .new]) { [weak self] _, _ in
+            DispatchQueue.main.async { self?.lockMenu() }
+        }
+    }
+
+    func lockMenu() {
+        guard let current = NSApp.mainMenu, !(current is AppOnlyMenu) else { return }
+        let locked = AppOnlyMenu()
+        if let appItem = current.items.first {
+            current.removeItem(appItem)
+            locked.addItem(appItem)
+        }
+        NSApp.mainMenu = locked
+    }
+}
+
 @main
 struct WallpaperSwitcherApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     @State private var viewModel = WallpaperViewModel()
 
     var body: some Scene {
@@ -12,9 +45,7 @@ struct WallpaperSwitcherApp: App {
                 .onAppear {
                     NSApp.setActivationPolicy(.regular)
                     NSApp.activate(ignoringOtherApps: true)
-                    if let mainMenu = NSApp.mainMenu {
-                        mainMenu.items.dropFirst().forEach { mainMenu.removeItem($0) }
-                    }
+                    DispatchQueue.main.async { appDelegate.lockMenu() }
                 }
                 .onDisappear {
                     NSApp.setActivationPolicy(.accessory)
@@ -23,21 +54,5 @@ struct WallpaperSwitcherApp: App {
             Image(systemName: "photo.fill")
         }
         .menuBarExtraStyle(.window)
-        .commands {
-            CommandGroup(replacing: .newItem) { }
-            CommandGroup(replacing: .saveItem) { }
-            CommandGroup(replacing: .importExport) { }
-            CommandGroup(replacing: .printItem) { }
-            CommandGroup(replacing: .undoRedo) { }
-            CommandGroup(replacing: .pasteboard) { }
-            CommandGroup(replacing: .textEditing) { }
-            CommandGroup(replacing: .textFormatting) { }
-            CommandGroup(replacing: .toolbar) { }
-            CommandGroup(replacing: .sidebar) { }
-            CommandGroup(replacing: .windowSize) { }
-            CommandGroup(replacing: .windowArrangement) { }
-            CommandGroup(replacing: .windowList) { }
-            CommandGroup(replacing: .help) { }
-        }
     }
 }
