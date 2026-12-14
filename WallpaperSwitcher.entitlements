@@ -2,8 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+    <!-- Not sandboxed: the app rewrites ~/Library/Application Support/com.apple.wallpaper/Store/Index.plist
+         and restarts WallpaperAgent so the wallpaper changes on every Space at once. -->
     <key>com.apple.security.app-sandbox</key>
-    <true/>
+    <false/>
     <key>com.apple.security.network.client</key>
     <true/>
 </dict>

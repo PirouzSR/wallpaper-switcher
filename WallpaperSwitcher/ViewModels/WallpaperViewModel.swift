@@ -104,6 +104,6 @@ final class WallpaperViewModel {
 
     private func reapplyCached() async {
         guard let url = await wallpaperService.cachedImageURL() else { return }
-        try? await wallpaperService.apply(imageURL: url)
+        await wallpaperService.applyToCurrentSpaceIfNeeded(imageURL: url)
     }
 }
